@@ -32,28 +32,28 @@ const modelData = [
 
 const sections = [
   {
-    label: "01 — Luxury Super SUV",
+    label: "Heritage — I",
     title: "Lamborghini\nUrus SE",
     desc: "The ultimate expression of versatile luxury. A masterclass in automotive presence and uncompromising craftsmanship.",
-    tags: ["Elite Class", "Hybrid Tech", "Bespoke Interior"],
+    tags: ["Royal Class", "Hybrid V8", "Bespoke Silk"],
     color: "#050505",
-    accent: "#C5A47E"
+    accent: "#D4AF37"
   },
   {
-    label: "02 — Refined Precision",
+    label: "Signature — II",
     title: "BMW\nM4 Competition",
     desc: "A surgical blend of elegance and athletic design. Every detail curated for an engaging, yet sophisticated journey.",
-    tags: ["Grand Tourer", "S58 Inline-6", "Isle of Man Green"],
+    tags: ["Grand Tourer", "Bespoke Registry", "Verde Isle"],
     color: "#050505",
-    accent: "#C5A47E"
+    accent: "#D4AF37"
   },
   {
-    label: "03 — Pure Elegance",
+    label: "Prestige — III",
     title: "McLaren\n570S Coupe",
     desc: "The art of grand touring. Lightweight carbon construction meets timeless design for the perfect coastal escape.",
-    tags: ["Carbon Monocell", "Signature Collection", "Starlight Black"],
+    tags: ["Carbon Monocell", "Elite Collection", "Starlight Black"],
     color: "#050505",
-    accent: "#C5A47E"
+    accent: "#D4AF37"
   }
 ];
 
@@ -531,22 +531,22 @@ const Showcase: React.FC = () => {
 
           <div className={`max-w-xl pointer-events-auto ${i % 2 === 0 ? 'text-left' : 'text-right'}`}>
             <div 
-              className="text-[10px] font-bold uppercase tracking-[0.6em] mb-6 transition-colors duration-500"
+              className="text-[11px] font-medium uppercase tracking-[0.6em] mb-6 transition-colors duration-500"
               style={{ color: section.accent }}
             >
               {section.label}
             </div>
             
-            <h2 className="text-5xl md:text-8xl font-serif font-bold mb-8 leading-[0.85] tracking-tighter whitespace-pre-line uppercase">
+            <h2 className="text-5xl md:text-8xl font-serif font-light mb-8 leading-[0.9] tracking-tight whitespace-pre-line">
               {section.title.split('\n').map((line, idx) => (
-                <span key={idx} className="block last:text-white/40">
+                <span key={idx} className="block last:text-white/30 last:italic">
                   {line}
                 </span>
               ))}
             </h2>
 
             <div className={`flex flex-col gap-8 ${i % 2 === 0 ? 'items-start' : 'items-end'}`}>
-              <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-sm font-light">
+              <p className="text-white/50 text-lg md:text-xl leading-relaxed max-w-sm font-serif italic">
                 {section.desc}
               </p>
               
@@ -554,8 +554,8 @@ const Showcase: React.FC = () => {
                 {section.tags.map((tag, j) => (
                   <span 
                     key={j} 
-                    className="px-4 py-1.5 border border-white/10 rounded-full text-[9px] uppercase tracking-[0.2em] font-medium transition-all hover:bg-white/5"
-                    style={{ borderColor: j === 0 ? `${section.accent}44` : undefined, color: j === 0 ? section.accent : undefined }}
+                    className="px-5 py-2 border border-white/5 rounded-full text-[10px] uppercase tracking-[0.2em] font-medium transition-all hover:bg-white/5"
+                    style={{ borderColor: j === 0 ? `${section.accent}33` : undefined, color: j === 0 ? section.accent : undefined }}
                   >
                     {tag}
                   </span>
@@ -563,10 +563,10 @@ const Showcase: React.FC = () => {
               </div>
             </div>
 
-            {/* Subtle highlight line */}
+            {/* Elegant highlight line */}
             <div 
               className={`mt-12 h-[1px] w-24 transition-all duration-1000 ${i % 2 === 0 ? 'origin-left' : 'origin-right'}`}
-              style={{ backgroundColor: section.accent }}
+              style={{ background: `linear-gradient(to ${i % 2 === 0 ? 'right' : 'left'}, ${section.accent}, transparent)` }}
             />
           </div>
         </section>

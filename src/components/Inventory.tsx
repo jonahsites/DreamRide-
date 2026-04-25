@@ -55,14 +55,14 @@ const Inventory: React.FC<InventoryProps> = ({ onClose }) => {
         {/* Header */}
         <div className="flex justify-between items-start mb-20">
           <div>
-            <div className="text-accent text-[10px] uppercase tracking-[0.5em] font-bold mb-4">The Elite Luxury Collection by Private Keys</div>
-            <h2 className="text-5xl md:text-7xl font-serif font-bold uppercase tracking-tighter leading-none">
-              The <span className="text-white/20 text-outline">Marque</span> <br/> Of Distinction.
+            <div className="text-accent text-[11px] uppercase tracking-[0.5em] font-medium mb-4">The Royal Registry by DreamRide Luxuries</div>
+            <h2 className="text-5xl md:text-7xl font-serif font-light tracking-tight leading-[1]">
+              The <span className="text-white/20 text-outline-gold italic">Marque</span> <br/> Of Distinction.
             </h2>
           </div>
           <button 
             onClick={onClose}
-            className="p-4 border border-white/10 rounded-full hover:bg-white/5 transition-colors pointer-events-auto"
+            className="p-4 bg-white/5 border border-white/10 rounded-full hover:bg-accent hover:text-black transition-editorial pointer-events-auto lux-shadow"
           >
             <X size={24} />
           </button>
@@ -75,8 +75,8 @@ const Inventory: React.FC<InventoryProps> = ({ onClose }) => {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all ${
-                  activeCategory === cat ? 'bg-accent text-black' : 'bg-white/5 border border-white/10 text-white/40 hover:text-white'
+                className={`px-8 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] transition-editorial ${
+                  activeCategory === cat ? 'bg-accent text-black lux-shadow' : 'bg-white/5 border border-white/10 text-white/40 hover:text-white'
                 }`}
               >
                 {cat}
@@ -85,64 +85,64 @@ const Inventory: React.FC<InventoryProps> = ({ onClose }) => {
           </div>
 
           <div className="relative w-full lg:w-96">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" size={16} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-accent/40" size={16} />
             <input 
               type="text"
-              placeholder="Search by model name..."
+              placeholder="Search our heritage selection..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-sm py-4 pl-12 pr-6 text-sm focus:outline-none focus:border-accent/40 placeholder:text-white/20"
+              className="w-full bg-white/5 border border-white/10 rounded-full py-4 pl-12 pr-6 text-sm focus:outline-none focus:border-accent/40 placeholder:text-white/20 transition-editorial"
             />
           </div>
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredCars.map((car) => (
               <motion.div
                 key={car.id}
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4 }}
-                className="group relative bg-[#111112] border border-white/5 hover:border-accent/20 transition-all overflow-hidden"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.6 }}
+                className="group relative bg-[#0a0a0b] border border-white/5 hover:border-accent/20 transition-editorial overflow-hidden lux-shadow"
               >
                 {/* Image */}
                 <div className="aspect-square overflow-hidden relative">
                   <img 
                     src={car.image} 
                     alt={car.name} 
-                    className="w-full h-full object-cover grayscale opacity-60 group-hover:scale-110 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700"
+                    className="w-full h-full object-cover grayscale opacity-50 group-hover:scale-105 group-hover:grayscale-0 group-hover:opacity-100 transition-editorial"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-4 py-2 border border-white/10 rounded-sm">
-                    <span className="text-[10px] font-bold text-accent">${car.price}/D</span>
+                  <div className="absolute top-4 right-4 bg-black/80 backdrop-blur-md px-6 py-2 border border-accent/20 rounded-full">
+                    <span className="text-[11px] font-serif italic text-accent">${car.price}/D</span>
                   </div>
                 </div>
 
                 {/* Info */}
                 <div className="p-8">
-                  <div className="text-[9px] uppercase tracking-widest text-white/30 mb-2">{car.category}</div>
-                  <h3 className="text-xl font-bold uppercase tracking-tighter mb-6 group-hover:text-accent transition-colors">{car.name}</h3>
-                  <div className="grid grid-cols-2 gap-4 border-t border-white/5 pt-6">
+                  <div className="text-[10px] uppercase tracking-[0.3em] text-accent/40 mb-3">{car.category}</div>
+                  <h3 className="text-2xl font-serif font-light leading-snug group-hover:text-accent transition-editorial">{car.name}</h3>
+                  <div className="grid grid-cols-2 gap-4 border-t border-white/10 mt-8 pt-6">
                     <div>
-                      <div className="text-[9px] uppercase text-white/20 tracking-widest mb-1">Horsepower</div>
-                      <div className="text-sm font-bold tracking-tighter">{car.hp} HP</div>
+                      <div className="text-[9px] uppercase text-white/20 tracking-widest mb-1">Performance</div>
+                      <div className="text-sm font-serif italic">{car.hp} HP</div>
                     </div>
                     <div>
-                      <div className="text-[9px] uppercase text-white/20 tracking-widest mb-1">Max Speed</div>
-                      <div className="text-sm font-bold tracking-tighter">{car.speed}</div>
+                      <div className="text-[9px] uppercase text-white/20 tracking-widest mb-1">V-Max</div>
+                      <div className="text-sm font-serif italic">{car.speed}</div>
                     </div>
                   </div>
                 </div>
 
-                {/* Bottom Bar */}
-                <div className="absolute bottom-0 left-0 w-full h-[2px] bg-accent scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+                {/* Bottom Accent */}
+                <div className="absolute bottom-0 left-0 w-full h-[1px] bg-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-700 origin-left" />
                 
-                <button className="absolute bottom-8 right-8 w-10 h-10 bg-accent text-black rounded-sm flex items-center justify-center translate-y-20 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all delay-100">
-                  <ArrowUpRight size={18} />
+                <button className="absolute bottom-8 right-8 w-12 h-12 bg-accent text-black rounded-full flex items-center justify-center translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-editorial delay-100 lux-shadow">
+                  <ArrowUpRight size={20} />
                 </button>
               </motion.div>
             ))}

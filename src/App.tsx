@@ -46,25 +46,19 @@ export default function App() {
 
   return (
     <div className="relative bg-black font-sans selection:bg-accent selection:text-black overflow-x-hidden" id="home">
-      {/* Background HUD Layers */}
-      <div className="fixed inset-0 z-0 bg-grid-scan opacity-20 pointer-events-none" />
+      {/* Background Soft Glows */}
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-accent/20 to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-px bg-linear-to-r from-transparent via-accent/20 to-transparent" />
-        <div className="absolute top-1/2 left-0 w-full h-[1px] bg-white opacity-[0.02]" />
+        <div className="absolute top-[10%] left-[20%] w-[40vw] h-[40vw] bg-accent/5 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[10%] right-[10%] w-[30vw] h-[30vw] bg-accent/5 rounded-full blur-[100px]" />
       </div>
 
-      {/* Floating HUD Navigation */}
-      <nav className="fixed top-8 left-1/2 -translate-x-1/2 z-100 flex items-center gap-2 px-2 py-2 bg-black/40 backdrop-blur-xl border border-white/10 rounded-full pointer-events-auto">
-        <div className="flex items-center gap-3 px-6 py-2 border-r border-white/10">
-          <img 
-            src="/Screenshot 2026-04-24 at 3.42.13 PM.png" 
-            alt="Private Keys" 
-            className="h-6 w-auto"
-          />
-          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white hidden md:block">Private Keys</span>
+      {/* Elegant Floating Navigation */}
+      <nav className="fixed top-8 left-1/2 -translate-x-1/2 z-100 flex items-center gap-8 px-8 py-4 bg-black/60 backdrop-blur-2xl border border-white/5 rounded-full pointer-events-auto lux-shadow">
+        <div className="flex items-center gap-4">
+          <span className="text-xl font-serif text-gold-gradient tracking-tight">DreamRide</span>
+          <span className="text-[10px] font-cursive text-accent/60 -rotate-12 translate-y-1">Luxuries</span>
         </div>
-        <div className="flex items-center gap-1 md:gap-4 px-2">
+        <div className="hidden lg:flex items-center gap-1">
           {navLinks.map((link, i) => (
             <motion.a
               key={link.name}
@@ -75,7 +69,7 @@ export default function App() {
                   setShowInventory(true);
                 }
               }}
-              className="px-4 py-2 text-[9px] uppercase tracking-widest font-bold text-white/50 hover:text-white transition-colors cursor-pointer rounded-full hover:bg-white/5"
+              className="px-5 py-2 text-[10px] uppercase tracking-[0.2em] font-medium text-white/40 hover:text-accent transition-editorial"
             >
               {link.name}
             </motion.a>
@@ -83,86 +77,82 @@ export default function App() {
         </div>
         <button 
           onClick={() => setShowInventory(true)}
-          className="ml-2 bg-accent text-black px-6 py-2 rounded-full text-[9px] font-bold uppercase tracking-widest hover:bg-accent/80 transition-colors shadow-[0_0_20px_rgba(197,164,126,0.3)]"
+          className="bg-accent text-black px-8 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] hover:scale-105 active:scale-95 transition-editorial lux-shadow"
         >
-          Reserve
+          Concierge
         </button>
       </nav>
 
-      {/* HERO SECTION: ASYMMETRIC HUD LAYOUT */}
+      {/* HERO SECTION: EDITORIAL LUXURY */}
       <motion.section 
         style={{ opacity: heroOpacity, scale: heroScale }}
-        className="relative z-10 min-h-screen flex flex-col justify-center items-center px-10 md:px-24 pt-32"
+        className="relative z-10 min-h-screen flex flex-col justify-center items-center px-10 md:px-24 pt-40"
       >
-        <div className="w-full max-w-[1600px] grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-12 items-end">
-          {/* Left: Aggressive Typography */}
+        <div className="w-full max-w-[1600px] grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-20 items-center">
+          {/* Left: Refined Typography */}
           <div className="relative z-20">
             <motion.div
-              initial={{ x: -50, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="flex items-center gap-4 mb-8">
-                <div className="w-12 h-0.5 bg-accent" />
-                <span className="text-[10px] font-black uppercase tracking-[0.8em] text-accent">Distinction Ready</span>
+              <div className="flex items-center gap-4 mb-10">
+                <div className="w-12 h-[1px] bg-accent/40" />
+                <span className="text-[11px] font-medium uppercase tracking-[0.6em] text-accent">The Royal Collection</span>
               </div>
-              <h1 className="text-7xl md:text-9xl lg:text-[140px] font-serif font-bold leading-[0.8] uppercase tracking-[-0.06em] mb-12">
-                Absolute <br/> 
-                <span className="text-outline">Distinction.</span>
+              <h1 className="text-7xl md:text-8xl lg:text-[110px] font-serif font-light leading-[1] mb-12">
+                Unrivaled <br/> 
+                <span className="italic font-serif text-accent/90">Elegance.</span>
               </h1>
-              <div className="grid grid-cols-2 gap-12 max-w-md border-t border-white/10 pt-12">
-                <div>
-                  <p className="text-[9px] uppercase tracking-widest text-white/30 mb-2">Curated Fleet</p>
-                  <p className="text-sm font-medium leading-relaxed font-serif italic text-white/80">Automotive masterpieces selected for the discerning traveler.</p>
-                </div>
-                <div>
-                  <p className="text-[9px] uppercase tracking-widest text-white/30 mb-2">Service Hubs</p>
-                  <p className="text-sm font-medium leading-relaxed">Miami / Tampa / Orlando / NY.</p>
+              <p className="text-xl md:text-2xl font-serif italic text-white/40 max-w-lg mb-16 leading-relaxed">
+                Experience absolute distinction with our curated fleet of the world&apos;s most prestigious motorcars.
+              </p>
+              
+              <div className="flex items-center gap-8">
+                <button 
+                  onClick={() => setShowInventory(true)}
+                  className="px-12 py-5 bg-white text-black text-[11px] font-bold uppercase tracking-[0.3em] hover:bg-accent transition-editorial"
+                >
+                  Explore Fleet
+                </button>
+                <div className="flex flex-col">
+                  <span className="text-[9px] uppercase tracking-widest text-white/30 mb-1">Miami Luxury</span>
+                  <span className="text-xs font-serif italic text-accent">Est. 2024</span>
                 </div>
               </div>
             </motion.div>
           </div>
 
-          {/* Right: Technical Data + Visual */}
+          {/* Right: Elegant Portrait */}
           <div className="relative group">
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.3, duration: 1 }}
-              className="relative aspect-3/4 w-full bg-luxury-grey rounded-sm overflow-hidden corner-bracket"
+              transition={{ delay: 0.4, duration: 1.5 }}
+              className="relative aspect-4/5 w-full bg-luxury-grey overflow-hidden gold-border lux-shadow"
             >
               <img 
                 src="https://static.wixstatic.com/media/dfb3c4_0fd7d8ad30e046cd8149d8b77cd62c79~mv2.jpeg/v1/fill/w_590,h_514,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Roller%20Pics_JPEG.jpeg" 
-                className="w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-100 transition-editorial"
+                className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-editorial"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-linear-to-t from-black transition-opacity group-hover:opacity-40" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent group-hover:opacity-40 transition-editorial" />
               
-              {/* HUD Elements on Image */}
-              <div className="absolute top-8 left-8 flex flex-col gap-1">
-                <span className="text-[8px] font-mono text-white/50 tracking-widest">SCAN_SEQ_082</span>
-                <div className="w-10 h-0.5 bg-accent" />
-              </div>
-
-              <div className="absolute bottom-8 left-8 right-8">
-                <div className="flex justify-between items-end">
-                  <div>
-                    <p className="text-4xl font-bold mb-1 tracking-tighter">PRIVATE KEYS</p>
-                    <p className="text-[10px] uppercase tracking-[0.4em] text-accent font-bold">Unrivaled Selection</p>
-                  </div>
-                  <MousePointer2 className="text-white/20 -rotate-12" size={32} />
-                </div>
+              <div className="absolute bottom-12 left-12 right-12">
+                <span className="text-[3vw] lg:text-[2vw] font-serif italic text-white/90">DreamRide</span>
+                <div className="h-px w-full bg-accent/20 my-4" />
+                <p className="text-[10px] uppercase tracking-[0.5em] text-accent font-medium">Bespoke Journeys</p>
               </div>
             </motion.div>
           </div>
         </div>
 
-        {/* Global Specs - HUD Strips */}
-        <div className="w-full max-w-[1600px] mt-24 border-y border-white/5 grid grid-cols-2 lg:grid-cols-4 gap-0 divide-x divide-white/5">
+        {/* Global Specs - Elegant Strips */}
+        <div className="w-full max-w-[1600px] mt-32 border-t border-white/5 grid grid-cols-2 lg:grid-cols-4 gap-0 divide-x divide-white/5">
           {specs.map((spec, i) => (
-            <div key={i} className="px-10 py-12 flex flex-col gap-2 group cursor-crosshair hover:bg-accent/5 transition-colors">
-              <span className="text-[9px] font-mono text-white/20 tracking-widest uppercase">[{i.toString().padStart(2, '0')}] {spec.label}</span>
-              <span className="text-4xl font-bold tracking-tighter group-hover:text-accent transition-colors uppercase">{spec.val}</span>
+            <div key={i} className="px-12 py-16 flex flex-col gap-3 group hover:bg-white/[0.02] transition-editorial">
+              <span className="text-[10px] font-medium text-accent/40 tracking-[0.4em] uppercase">{spec.label}</span>
+              <span className="text-4xl font-serif font-light tracking-tight group-hover:text-accent transition-editorial">{spec.val}</span>
             </div>
           ))}
         </div>
@@ -173,54 +163,54 @@ export default function App() {
         <Showcase />
       </div>
 
-      {/* SERVICES: BENTO DATA GRID */}
+      {/* SERVICES: BENTO LUXURY GRID */}
       <section id="services" className="relative z-20 py-40 bg-black px-10 md:px-16">
         <div className="max-w-[1400px] mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-end gap-12 mb-24">
             <div className="max-w-2xl">
-              <span className="text-[10px] font-bold uppercase tracking-[0.8em] text-accent mb-6 block">Concierge Protocols</span>
-              <h2 className="text-6xl md:text-8xl font-serif font-bold tracking-tighter uppercase leading-[0.85]">Bespoke <br/> <span className="text-outline">Assistance.</span></h2>
+              <span className="text-[11px] font-medium uppercase tracking-[0.6em] text-accent mb-6 block">Our Expertise</span>
+              <h2 className="text-6xl md:text-8xl font-serif font-light tracking-tight leading-[1]">Bespoke <br/> <span className="text-outline-gold">Assistance.</span></h2>
             </div>
             <div className="flex flex-col items-end text-right">
-              <p className="text-white/40 text-sm leading-relaxed max-w-xs mb-8 uppercase tracking-widest font-mono">
-                White-glove logistics / 24-7 Client service / Seamless delivery
+              <p className="text-white/40 text-lg font-serif italic max-w-xs mb-8">
+                White-glove logistics curated for the world&apos;s most discerning clientele.
               </p>
-              <div className="flex gap-2">
-                {[1, 2, 3].map(i => <div key={i} className="w-1.5 h-1.5 bg-accent" />)}
+              <div className="flex gap-4">
+                {[1, 2, 3].map(i => <div key={i} className="w-1.5 h-1.5 rounded-full bg-accent/40" />)}
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 auto-rows-[300px] md:auto-rows-[400px]">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[300px] md:auto-rows-[450px]">
             {/* Featured Bento Item */}
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              className="md:col-span-8 group relative bg-luxury-grey rounded-sm overflow-hidden border border-white/5 corner-bracket"
+              className="md:col-span-8 group relative bg-luxury-grey overflow-hidden gold-border lux-shadow"
             >
-              <img src="https://static.wixstatic.com/media/dfb3c4_c0a36ab317df453aa2e9e293710567a1~mv2.jpg" className="w-full h-full object-cover opacity-40 group-hover:scale-105 transition-editorial grayscale group-hover:grayscale-0" referrerPolicy="no-referrer" />
-              <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent h-full" />
+              <img src="https://static.wixstatic.com/media/dfb3c4_c0a36ab317df453aa2e9e293710567a1~mv2.jpg" className="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-editorial grayscale group-hover:grayscale-0" referrerPolicy="no-referrer" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/90 via-transparent h-full" />
               <div className="absolute bottom-12 left-12">
-                <span className="text-[10px] font-bold text-accent mb-4 block uppercase tracking-widest font-mono">MOD_LUXE_PRO</span>
-                <h3 className="text-4xl font-bold mb-4 uppercase">Elegant Portraits</h3>
-                <p className="text-white/40 text-sm max-w-xs uppercase tracking-widest leading-loose">High-fidelity imagery for our most prestigious marques.</p>
+                <span className="text-[10px] font-medium text-accent mb-4 block uppercase tracking-[0.4em]">Heritage Collection</span>
+                <h3 className="text-4xl font-serif font-light mb-4">Elegant Portraits</h3>
+                <p className="text-white/40 text-sm italic font-serif max-w-xs leading-relaxed">High-fidelity documentation of our most prestigious marques.</p>
               </div>
-              <div className="absolute top-12 right-12 text-3xl font-bold text-white/10 group-hover:text-accent/40 transition-colors">01</div>
+              <div className="absolute top-12 right-12 text-5xl font-serif italic text-white/5 group-hover:text-accent/20 transition-editorial">01</div>
             </motion.div>
 
-            {/* Square Bento Item */}
+            {/* Accent Bento Item */}
             <motion.div 
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
-              className="md:col-span-4 group bg-accent p-12 rounded-sm flex flex-col justify-between hover:bg-accent/90 transition-colors cursor-pointer"
+              className="md:col-span-4 group bg-accent p-12 flex flex-col justify-between hover:bg-accent-soft transition-editorial cursor-pointer lux-shadow"
             >
               <div className="text-black">
-                <span className="text-[10px] font-bold text-black/50 mb-4 block uppercase tracking-widest font-mono">MOD_ROM_PKG</span>
-                <h3 className="text-4xl font-bold mb-6 uppercase">Goldline Journey</h3>
+                <span className="text-[10px] font-bold text-black/40 mb-4 block uppercase tracking-[0.3em]">Signature Package</span>
+                <h3 className="text-4xl font-serif font-medium leading-tight italic">Goldline<br/>Journey</h3>
               </div>
               <div className="flex flex-col gap-6">
-                <p className="text-black/70 text-xs uppercase tracking-[0.2em] leading-relaxed">Elevate your presence with bespoke livery and private entry concierge services.</p>
-                <ArrowUpRight size={48} className="text-black/20 group-hover:text-black transition-all transform group-hover:translate-x-2 group-hover:-translate-y-2" />
+                <p className="text-black/70 text-sm font-medium leading-relaxed italic">Elevate your presence with bespoke livery and private entry concierge services.</p>
+                <ArrowUpRight size={48} className="text-black/20 group-hover:text-black transition-editorial transform group-hover:translate-x-2 group-hover:-translate-y-2" />
               </div>
             </motion.div>
 
@@ -228,14 +218,14 @@ export default function App() {
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              className="md:col-span-4 bg-luxury-grey p-10 border border-white/5 hover:border-accent/40 transition-colors"
+              className="md:col-span-4 bg-luxury-grey p-10 border border-white/5 hover:border-accent/40 transition-editorial lux-shadow"
             >
               <div className="flex flex-col h-full justify-between">
                 <div className="w-12 h-12 bg-white/5 flex items-center justify-center rounded-sm">
                   <Phone size={20} className="text-accent" />
                 </div>
                 <div>
-                  <h4 className="text-lg font-bold mb-2 uppercase">24/7 Logistics</h4>
+                  <h4 className="text-lg font-serif italic mb-2">24/7 Logistics</h4>
                   <p className="text-white/30 text-[10px] uppercase tracking-widest leading-relaxed">Round-the-clock technical and logistical support for all clients.</p>
                 </div>
               </div>
@@ -245,123 +235,115 @@ export default function App() {
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              className="md:col-span-8 group relative bg-luxury-grey rounded-sm overflow-hidden border border-white/5 flex items-center p-12"
+              className="md:col-span-8 group relative bg-luxury-grey overflow-hidden border border-white/5 flex items-center p-12 lux-shadow"
             >
               <div className="flex flex-col md:flex-row gap-12 items-center w-full">
-                <div className="w-24 h-24 border border-accent/40 flex items-center justify-center rounded-full hud-glow shrink-0">
-                  <div className="w-16 h-16 border border-white/10 rounded-full animate-pulse" />
+                <div className="w-24 h-24 border border-accent/40 flex items-center justify-center rounded-full shrink-0">
+                  <div className="w-16 h-16 border border-accent/10 rounded-full animate-pulse shadow-[0_0_15px_rgba(212,175,55,0.1)]" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-3xl font-bold mb-4 uppercase">Bespoke Valet Delivery</h3>
-                  <p className="text-white/40 text-sm uppercase tracking-widest leading-loose">Seamless door-to-door transit and personalized handover at any of our served multi-state locations.</p>
+                  <h3 className="text-3xl font-serif font-light mb-4">Bespoke Valet Delivery</h3>
+                  <p className="text-white/40 text-sm italic font-serif leading-loose">Seamless door-to-door transit and personalized handover at any of our destinations.</p>
                 </div>
-                <button className="px-8 py-4 bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-black transition-colors shrink-0">Inquire</button>
+                <button className="px-10 py-4 bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-black transition-editorial shrink-0">Inquire</button>
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ABOUT: INDUSTRIAL STYLE */}
+      {/* HERITAGE: ELEGANT STORY */}
       <section id="about" className="relative z-20 py-48 bg-black">
         <div className="max-w-[1400px] mx-auto px-10 md:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-32 items-center">
             <div className="order-2 lg:order-1">
               <div className="flex items-center gap-6 mb-12">
-                <div className="w-20 h-[1px] bg-accent" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.8em] text-accent">Core Protocol</span>
+                <div className="w-20 h-[1px] bg-accent/40" />
+                <span className="text-[11px] font-medium uppercase tracking-[0.5em] text-accent">The Foundation</span>
               </div>
-              <h2 className="text-7xl md:text-9xl font-serif font-bold tracking-tighter uppercase leading-[0.85] mb-12">Total <br/> <span className="text-outline">Excellence.</span></h2>
-              <div className="space-y-8 text-white/50 text-xl leading-relaxed font-light font-mono">
+              <h2 className="text-7xl md:text-9xl font-serif font-light tracking-tighter leading-[1] mb-12">Absolute <br/> <span className="text-outline-gold">Distinction.</span></h2>
+              <div className="space-y-8 text-white/40 text-2xl font-serif italic leading-relaxed">
                 <p>
-                  &gt; PRIVATE KEYS IS MORE THAN RENTALS.<br/>
-                  &gt; WE ARE THE PREMIER OPERATORS OF MIAMI, TAMPA, ORLANDO & NY.
+                  &ldquo;DreamRide Luxuries is more than a service. It is an invitation to experience automotive perfection.&rdquo;
                 </p>
-                <p className="text-base text-white/30 uppercase tracking-widest leading-loose">
-                  Our fleet is a curated selection of automotive perfection. We provide the entry to the most exclusive destinations, maintained to obsessive standards of excellence and delivered with absolute discretion.
+                <p className="text-base text-white/30 tracking-widest leading-loose uppercase font-sans not-italic">
+                  Our fleet is a curated selection of history&apos;s most defining motorcars. We provide the key to the most exclusive destinations, maintained to obsessive standards of excellence and delivered with unfailing discretion.
                 </p>
               </div>
               <div className="mt-16 grid grid-cols-2 gap-12 border-t border-white/5 pt-16">
                 <div>
-                  <p className="text-5xl font-bold mb-2">04</p>
-                  <p className="text-[9px] uppercase tracking-[0.4em] text-accent font-bold">Primary Hubs</p>
+                  <p className="text-5xl font-serif font-light text-accent mb-2">04</p>
+                  <p className="text-[10px] uppercase tracking-[0.4em] font-medium text-white/40">Luxe Hubs</p>
                 </div>
                 <div>
-                  <p className="text-5xl font-bold mb-2">100%</p>
-                  <p className="text-[9px] uppercase tracking-[0.4em] text-accent font-bold">Execution</p>
+                  <p className="text-5xl font-serif font-light text-accent mb-2">100%</p>
+                  <p className="text-[10px] uppercase tracking-[0.4em] font-medium text-white/40">Reliability</p>
                 </div>
               </div>
             </div>
             
-            <div className="order-1 lg:order-2 relative aspect-3/4 bg-white/[0.02] border border-white/10 flex items-center justify-center p-12 corner-bracket">
+            <div className="order-1 lg:order-2 relative aspect-3/4 bg-white/[0.01] flex items-center justify-center p-12 gold-border lux-shadow">
               <div className="absolute inset-0 opacity-10 blur-3xl bg-accent/20" />
               <img 
                 src="https://static.wixstatic.com/media/dfb3c4_b6f26321e375441caaf70f3e26f8cef5~mv2.jpg" 
-                className="w-full h-full object-cover border border-white/5 grayscale group-hover:grayscale-0 transition-all duration-1000"
+                className="w-full h-full object-cover transition-editorial"
                 referrerPolicy="no-referrer"
               />
-              {/* Technical Overlay */}
-              <div className="absolute top-1/2 left-0 w-full h-px bg-accent/40" />
-              <div className="absolute top-0 left-1/2 w-px h-full bg-accent/40" />
+              {/* Elegant Accent */}
+              <div className="absolute top-1/2 left-0 w-full h-[1px] bg-accent/10" />
+              <div className="absolute top-0 left-1/2 w-[1px] h-full bg-accent/10" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* FOOTER: TECHNICAL DARK */}
+      {/* FOOTER: GOLDEN DARK */}
       <footer id="contact" className="relative z-20 bg-luxury-black border-t border-white/5 px-10 pt-40 pb-20 md:px-16">
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-20 mb-32">
           <div className="col-span-1 lg:col-span-1">
-            <div className="flex items-center gap-4 mb-12">
-              <img 
-                src="/Screenshot 2026-04-24 at 3.42.13 PM.png" 
-                alt="Private Keys" 
-                className="h-10 w-auto"
-              />
-              <div>
-                <span className="text-xl font-bold tracking-tighter text-white uppercase leading-none block">Private Keys</span>
-                <span className="text-[10px] tracking-[0.4em] text-accent font-bold uppercase mt-1">Premier Registry</span>
-              </div>
+            <div className="flex flex-col gap-6 mb-12">
+              <span className="text-3xl font-serif text-gold-gradient tracking-tight">DreamRide</span>
+              <span className="text-[11px] font-medium tracking-[0.6em] text-accent font-sans uppercase">Luxuries</span>
             </div>
-            <div className="flex flex-col gap-4 text-[9px] font-mono uppercase tracking-[0.2em] text-white/30">
-              <p>REGION: MIAMI_TERRITORY</p>
-              <p>STATUS: UNWAVERING_SERVICE</p>
-              <p>ESTABLISHED: MMXXIV</p>
+            <div className="flex flex-col gap-4 text-[10px] font-sans uppercase tracking-[0.3em] text-white/20">
+              <p>Region: Miami & NY Colonies</p>
+              <p>Service: Unrivaled Luxury</p>
+              <p>Established: MMXXIV</p>
             </div>
           </div>
 
           <div>
-            <h4 className="text-[10px] font-bold uppercase tracking-[0.6em] mb-12 text-accent">The Collection</h4>
-            <div className="flex flex-col gap-8 text-[11px] font-bold uppercase tracking-[0.3em] text-white/50">
-              {["Master Registry", "Concierge Hub", "Client Portal", "Private Inquiry"].map(label => (
-                <a key={label} href="#" className="hover:text-accent transition-colors w-fit">{label}</a>
+            <h4 className="text-[11px] font-medium uppercase tracking-[0.6em] mb-12 text-accent">The Vault</h4>
+            <div className="flex flex-col gap-8 text-[12px] font-serif italic text-white/50">
+              {["Heritage Collection", "Concierge Suite", "VIP Portal", "Inquiry"].map(label => (
+                <a key={label} href="#" className="hover:text-accent transition-editorial w-fit font-serif">{label}</a>
               ))}
             </div>
           </div>
 
           <div>
-            <h4 className="text-[10px] font-bold uppercase tracking-[0.6em] mb-12 text-accent">Contact Protocol</h4>
-            <div className="flex flex-col gap-8 text-[11px] font-bold uppercase tracking-[0.3em] text-white/30">
-              <p>Direct: FL_NY_TERRITORIES</p>
-              <p>Secure: ENCRYPTED_INBOX</p>
-              <p>Global: HUB_LOGISTICS</p>
+            <h4 className="text-[11px] font-medium uppercase tracking-[0.6em] mb-12 text-accent">Connectivity</h4>
+            <div className="flex flex-col gap-8 text-[12px] font-sans uppercase tracking-[0.2em] text-white/30">
+              <p>Miami Hub</p>
+              <p>Tampa Bay Suite</p>
+              <p>Manhattan Registry</p>
             </div>
           </div>
 
-          <div className="relative p-12 bg-white/[0.02] border border-white/10 corner-bracket overflow-hidden group">
-            <div className="absolute inset-0 bg-accent/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
-            <h4 className="relative text-[10px] font-black uppercase tracking-[0.4em] mb-8 text-white">Private Inquiry</h4>
-            <button className="relative w-full py-5 bg-accent text-black text-[10px] font-black uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all hud-glow">
-              Initialize Experience
+          <div className="relative p-12 bg-white/[0.01] border border-white/5 lux-shadow overflow-hidden group">
+            <div className="absolute inset-0 bg-accent/5 translate-y-full group-hover:translate-y-0 transition-transform duration-700" />
+            <h4 className="relative text-[11px] font-medium uppercase tracking-[0.6em] mb-8 text-white">Private Request</h4>
+            <button className="relative w-full py-5 bg-accent text-black text-[11px] font-bold uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-editorial lux-shadow">
+              Initiate Booking
             </button>
           </div>
         </div>
 
         <div className="max-w-[1400px] mx-auto border-t border-white/5 pt-10 flex justify-between items-center">
-          <p className="text-[9px] font-mono tracking-[0.4em] text-white/10 uppercase">© 2026 PRIVATE_KEYS_OPERATIONS // ALL_RIGHTS_RESERVED.</p>
+          <p className="text-[9px] font-sans tracking-[0.4em] text-white/10 uppercase">© 2026 DreamRide_Luxuries // ALL_RIGHTS_RESERVED.</p>
           <div className="hidden md:flex gap-10">
-            {["Terms", "Privacy", "System"].map(link => (
-              <a key={link} href="#" className="text-[9px] font-mono tracking-[0.4em] text-white/10 hover:text-accent transition-colors uppercase">{link}</a>
+            {["Terms", "Privacy", "Legal"].map(link => (
+              <a key={link} href="#" className="text-[9px] font-sans tracking-[0.4em] text-white/10 hover:text-accent transition-editorial uppercase">{link}</a>
             ))}
           </div>
         </div>
